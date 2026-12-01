@@ -228,9 +228,9 @@
   <characterizedBy rdf:resource="#ElementaryMotif_Facet"/>
   <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#Ayus_context"/>
-  <hasResource rdf:resource="#Ayus_point_representation"/>
   <hasResource rdf:resource="#Ayus_rendering_code"/>
   <hasResource rdf:resource="#Ayus_cad_asset"/>
+  <hasResource rdf:resource="#Ayus_point_representation"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Ayus_context">
@@ -261,17 +261,17 @@
 
 <owl:NamedIndividual rdf:about="#C1">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C1_context"/>
+  <hasResource rdf:resource="#C1_cad_asset"/>
   <hasResource rdf:resource="#C1_point_representation"/>
   <hasResource rdf:resource="#C1_rendering_code"/>
-  <hasResource rdf:resource="#C1_cad_asset"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C1_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This is an author-composed combinatorial arrangement constructed by recombining elementary and synthetic Ainu motif forms. The custom identifier C1 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C1_point_representation">
@@ -297,8 +297,8 @@
 
 <owl:NamedIndividual rdf:about="#C2">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C2_context"/>
   <hasResource rdf:resource="#C2_point_representation"/>
   <hasResource rdf:resource="#C2_rendering_code"/>
@@ -307,7 +307,7 @@
 
 <owl:NamedIndividual rdf:about="#C2_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This is an author-composed combinatorial arrangement constructed by recombining elementary and synthetic Ainu motif forms. The custom identifier C2 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C2_point_representation">
@@ -333,8 +333,8 @@
 
 <owl:NamedIndividual rdf:about="#C3">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C3_context"/>
   <hasResource rdf:resource="#C3_point_representation"/>
   <hasResource rdf:resource="#C3_rendering_code"/>
@@ -343,7 +343,7 @@
 
 <owl:NamedIndividual rdf:about="#C3_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This combinatorial arrangement was identified from a physical reference and is composed of elementary and synthetic Ainu motif forms. The custom identifier C3 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C3_point_representation">
@@ -369,17 +369,17 @@
 
 <owl:NamedIndividual rdf:about="#C4">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C4_context"/>
+  <hasResource rdf:resource="#C4_point_representation"/>
   <hasResource rdf:resource="#C4_rendering_code"/>
   <hasResource rdf:resource="#C4_cad_asset"/>
-  <hasResource rdf:resource="#C4_point_representation"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C4_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This combinatorial arrangement was identified from a physical reference and is composed of elementary and synthetic Ainu motif forms. The custom identifier C4 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C4_point_representation">
@@ -405,17 +405,17 @@
 
 <owl:NamedIndividual rdf:about="#C5">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C5_context"/>
+  <hasResource rdf:resource="#C5_point_representation"/>
   <hasResource rdf:resource="#C5_rendering_code"/>
   <hasResource rdf:resource="#C5_cad_asset"/>
-  <hasResource rdf:resource="#C5_point_representation"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C5_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This is an author-composed combinatorial arrangement constructed by recombining elementary and synthetic Ainu motif forms. The custom identifier C5 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C5_point_representation">
@@ -441,8 +441,8 @@
 
 <owl:NamedIndividual rdf:about="#C6">
   <rdf:type rdf:resource="#AinuMotif"/>
-  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <characterizedBy rdf:resource="#CombinatorialMotif_Facet"/>
+  <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#C6_context"/>
   <hasResource rdf:resource="#C6_rendering_code"/>
   <hasResource rdf:resource="#C6_cad_asset"/>
@@ -451,7 +451,7 @@
 
 <owl:NamedIndividual rdf:about="#C6_context">
   <rdf:type rdf:resource="#CulturalContext"/>
-  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Combinatorial arrangement constructed from elementary and synthetic motif forms.</compositionalDescription>
+  <compositionalDescription rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This is an author-composed combinatorial arrangement constructed by recombining elementary and synthetic Ainu motif forms. The custom identifier C6 is assigned to this arrangement.</compositionalDescription>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#C6_point_representation">
@@ -480,9 +480,9 @@
   <characterizedBy rdf:resource="#ElementaryMotif_Facet"/>
   <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#Heart-Shape_context"/>
+  <hasResource rdf:resource="#Heart-Shape_rendering_code"/>
   <hasResource rdf:resource="#Heart-Shape_cad_asset"/>
   <hasResource rdf:resource="#Heart-Shape_point_representation"/>
-  <hasResource rdf:resource="#Heart-Shape_rendering_code"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Heart-Shape_context">
@@ -516,9 +516,9 @@
   <characterizedBy rdf:resource="#ElementaryMotif_Facet"/>
   <characterizedBy rdf:resource="#AsymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#Morew_context"/>
-  <hasResource rdf:resource="#Morew_point_representation"/>
   <hasResource rdf:resource="#Morew_rendering_code"/>
   <hasResource rdf:resource="#Morew_cad_asset"/>
+  <hasResource rdf:resource="#Morew_point_representation"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Morew_context">
@@ -552,9 +552,9 @@
   <characterizedBy rdf:resource="#ElementaryMotif_Facet"/>
   <characterizedBy rdf:resource="#SymmetricalGeometry_Facet"/>
   <hasContext rdf:resource="#Sik_context"/>
+  <hasResource rdf:resource="#Sik_cad_asset"/>
   <hasResource rdf:resource="#Sik_point_representation"/>
   <hasResource rdf:resource="#Sik_rendering_code"/>
-  <hasResource rdf:resource="#Sik_cad_asset"/>
 </owl:NamedIndividual>
 
 <owl:NamedIndividual rdf:about="#Sik_context">
