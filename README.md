@@ -7,9 +7,6 @@ This repository hosts a dataset, semantic ontology, and CAD assets generated thr
 An interactive dashboard for exploring, filtering, and directly retrieving these CAD assets is actively deployed and accessible at:
 [https://commons-repo.github.io/004-motif-assets/](https://commons-repo.github.io/004-motif-assets/)
 
-> [!IMPORTANT]
-> Before configuring or running the MCP-based AI-assisted resource-access workflow, read [`mcp_owl_freecad/guidance.txt`](mcp_owl_freecad/guidance.txt) in full. The guide provides the verified Windows setup, required software versions, OpenAI API-key configuration, FreeCAD bridge setup, execution commands, optional regression tests, and troubleshooting instructions.
-
 ## Repository Contents
 The dataset includes the following components:
 * **Point Representations:** Ordered coordinate datasets generated from motif references.
@@ -67,9 +64,13 @@ The repository is organized to separate the web deployment logic, the ontologica
     ├── requests/                     # Pending FreeCAD import requests
     ├── results/                      # FreeCAD import results
     └── processed/                    # Completed bridge requests
+```
 
 ## MCP-Based AI-Assisted Resource Access
 The repository provides an MCP-based workflow for conversational access to the ontology-connected motif resources. This workflow uses the populated OWL ontology (`ainu_motifs_complete.owl`) directly as the machine-accessible semantic source; `motifs_data.json` remains the serialized data source for the human-directed web portal.
+
+> [!IMPORTANT]
+> Before configuring or running the MCP-based AI-assisted resource-access workflow, read [`mcp_owl_freecad/guidance.txt`](mcp_owl_freecad/guidance.txt) in full. The guide provides the verified Windows setup, required software versions, OpenAI API-key configuration, FreeCAD bridge setup, execution commands, optional regression tests, and troubleshooting instructions.
 
 The implemented workflow is:
 
