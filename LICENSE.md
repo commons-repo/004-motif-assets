@@ -13,7 +13,7 @@ https://creativecommons.org/licenses/by-nc/4.0/
 
 ## Attribution
 
-When reusing material from this repository, cite the associated publication and acknowledge the repository and its authors. Do not imply endorsement by the authors, Kitami Institute of Technology, or any community represented by the cultural material.
+When reusing material from this repository, cite the associated publication and acknowledge the repository and its authors. Do not imply endorsement by the authors or by any community represented by the cultural material.
 
 ## Cultural and provenance notice
 
