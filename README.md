@@ -7,6 +7,9 @@ This repository hosts a dataset, semantic ontology, and CAD assets generated thr
 An interactive dashboard for exploring, filtering, and directly retrieving these CAD assets is actively deployed and accessible at:
 [https://commons-repo.github.io/004-motif-assets/](https://commons-repo.github.io/004-motif-assets/)
 
+> [!IMPORTANT]
+> Before configuring or running the MCP-based AI-assisted resource-access workflow, read [`mcp_owl_freecad/guidance.txt`](mcp_owl_freecad/guidance.txt) in full. The guide provides the verified Windows setup, required software versions, OpenAI API-key configuration, FreeCAD bridge setup, execution commands, optional regression tests, and troubleshooting instructions.
+
 ## Repository Contents
 The dataset includes the following components:
 * **Point Representations:** Ordered coordinate datasets generated from motif references.
@@ -20,24 +23,65 @@ The repository is organized to separate the web deployment logic, the ontologica
 
 ```text
 .
-├── ainu_motifs_complete.owl    # Core OWL-based semantic ontology database
-├── motifs_data.json            # Serialized JSON payload for the web dashboard
-├── index.html                  # Dashboard UI entry point
-├── app.js                      # Client-side data fetching and rendering script
-├── style.css                   # Dashboard stylesheet
-└── motif_database/             # Comprehensive digital asset archives
-    ├── ryukyu/                 # Repository placeholder for Ryukyu motif integration
-    └── ainu/                   # Traditional Ainu motif collection (13 structural instances)
-        ├── Apapo-Piras(u)ke/   # Individual motif root directory
-        │   ├── code/                   # OpenSCAD template and rendering scripts
-        │   ├── digital_abstraction/    # Generated SVG, DXF, STL, OBJ, and 3MF files
-        │   ├── point/                  # Ordered point-coordinate files (.txt)
-        │   ├── preview/                # Visual rendering previews
-        │   └── preview_assets/         # Sub-components for visual previews
-        ├── Ayus/               
-        ├── C1/ ... C6/         # Combinatorial motif instances
-        ├── Heart-Shape/        
-        ├── Morew/              
-        ├── Sik/                
-        ├── Sik-Uren-Morew/     
-        └── Uren-Morew/
+├── ainu_motifs_complete.owl          # Populated OWL ontology and semantic source
+├── motifs_data.json                  # Serialized ontology data for the web portal
+├── index.html                        # Web portal entry point
+├── app.js                            # Client-side filtering and rendering logic
+├── style.css                         # Web portal stylesheet
+├── LICENSE.md                        # Repository licence and permitted-use terms
+├── README.md                         # Repository overview and documentation
+│
+├── motif_database/                   # Motif resources linked through the ontology
+│   ├── ryukyu/                       # Placeholder for future Ryukyu resources
+│   └── ainu/                         # Ainu motif collection
+│       ├── Apapo-Piras(u)ke/
+│       │   ├── code/                 # OpenSCAD rendering code
+│       │   ├── digital_abstraction/  # SVG, DXF, STL, OBJ, and 3MF assets
+│       │   ├── point/                # Ordered point-coordinate files
+│       │   ├── preview/              # Resource previews
+│       │   └── preview_assets/       # Preview components
+│       ├── Ayus/
+│       ├── C1/ ... C6/
+│       ├── Heart-Shape/
+│       ├── Morew/
+│       ├── Sik/
+│       ├── Sik-Uren-Morew/
+│       └── Uren-Morew/
+│
+├── mcp_owl_freecad/                  # MCP-based AI-assisted resource access
+│   ├── guidance.txt                  # Required Windows setup and operating guide
+│   ├── interactive_gpt_mcp_client.py # Multi-turn GPT–MCP conversational client
+│   ├── mcp_server.py                 # Local MCP server and exposed tools
+│   ├── owl_asset_service.py          # Direct OWL search and resource resolution
+│   ├── freecad_bridge.py             # MCP-side FreeCAD bridge interface
+│   ├── FreeCAD_MCP_SVG_Bridge.FCMacro
+│   │                                 # FreeCAD-side SVG import bridge
+│   ├── requirements.txt              # Pinned Python dependencies
+│   └── mcp_test_files/               # Foundation and regression tests
+│       ├── test_foundation.py
+│       ├── test_mcp_tools.py
+│       ├── test_search_classifications.py
+│       └── test_search_quality.py
+│
+└── freecad_bridge/                   # Runtime exchange directories
+    ├── requests/                     # Pending FreeCAD import requests
+    ├── results/                      # FreeCAD import results
+    └── processed/                    # Completed bridge requests
+
+## MCP-Based AI-Assisted Resource Access
+The repository provides an MCP-based workflow for conversational access to the ontology-connected motif resources. This workflow uses the populated OWL ontology (`ainu_motifs_complete.owl`) directly as the machine-accessible semantic source; `motifs_data.json` remains the serialized data source for the human-directed web portal.
+
+The implemented workflow is:
+
+```text
+Natural-language requirement
+        ↓
+GPT model
+        ↓
+Local MCP resource-access tools
+        ↓
+Populated OWL ontology
+        ↓
+Ontology-linked CAD-asset package
+        ↓
+SVG extraction and FreeCAD import
