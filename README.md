@@ -14,6 +14,11 @@ The dataset includes the following components:
 * **CAD Assets:** CAD-compatible two-dimensional (SVG, DXF) and three-dimensional (STL, OBJ, 3MF) files.
 * **Semantic and Cultural Context:** Cultural meaning and context of motifs.
 * **Semantic Ontology:** A custom Web Ontology Language (OWL) database mapping the non-linear relationships between motif taxonomy, cultural semantics, and the generated CAD assets.
+* **Digital Asset Portal:** A browser-based interface using `motifs_data.json` for human-directed exploration, filtering, preview, and resource retrieval.
+* **MCP-Based Resource Access:** A local Model Context Protocol server that queries `ainu_motifs_complete.owl` directly and exposes ontology-grounded motif-search and resource-retrieval tools.
+* **Conversational AI Client:** A multi-turn client using `gpt-5.6-sol` to interpret project requirements, distinguish ontology-supported criteria from application context, report matching motifs, and preserve follow-up context.
+* **FreeCAD Import Bridge:** A local bridge and FreeCAD macro that transfer ontology-linked SVG resources into an open FreeCAD document after an explicit import request.
+* **Setup and Regression Resources:** A Windows setup guide, pinned Python dependencies, and regression tests for OWL loading, MCP tools, search quality, and classification-aware retrieval.
 
 ## Project Structure
 The repository is organized to separate the web deployment logic, the ontological schema, and the core motif databases:
@@ -86,3 +91,5 @@ Populated OWL ontology
 Ontology-linked CAD-asset package
         ↓
 SVG extraction and FreeCAD import
+```
+
