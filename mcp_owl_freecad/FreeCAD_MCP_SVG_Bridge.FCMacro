@@ -1,0 +1,98 @@
+# FreeCAD MCP SVG Bridge
+# Run this macro once in FreeCAD. It watches the repository bridge folder for
+# import requests created by the MCP server and imports each requested SVG.
+
+import json
+import pathlib
+import traceback
+
+import FreeCAD as App
+import FreeCADGui as Gui
+import importSVG
+from PySide import QtCore
+
+REPOSITORY_ROOT = pathlib.Path(
+    r"D:\Cultural Motif to Digital Assets\...\Data\repository"
+)
+REQUEST_DIR = REPOSITORY_ROOT / "freecad_bridge" / "requests"
+RESULT_DIR = REPOSITORY_ROOT / "freecad_bridge" / "results"
+PROCESSED_DIR = REPOSITORY_ROOT / "freecad_bridge" / "processed"
+
+for folder in (REQUEST_DIR, RESULT_DIR, PROCESSED_DIR):
+    folder.mkdir(parents=True, exist_ok=True)
+
+
+def _write_result(request_id, payload):
+    result_file = RESULT_DIR / f"{request_id}.json"
+    temporary = RESULT_DIR / f".{request_id}.tmp"
+    temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    temporary.replace(result_file)
+
+
+def _process_request(request_file):
+    request = json.loads(request_file.read_text(encoding="utf-8"))
+    request_id = request["request_id"]
+    motif_id = request.get("motif_id", "")
+    svg_path = pathlib.Path(request["svg_path"])
+
+    try:
+        if request.get("action") != "import_svg":
+            raise ValueError(f"Unsupported action: {request.get('action')}")
+        if not svg_path.is_file():
+            raise FileNotFoundError(f"SVG file not found: {svg_path}")
+
+        document = App.ActiveDocument
+        if document is None:
+            document = App.newDocument("MCP_Motif_Import")
+
+        before = {obj.Name for obj in document.Objects}
+        importSVG.insert(str(svg_path), document.Name)
+        document.recompute()
+        after_objects = [obj for obj in document.Objects if obj.Name not in before]
+        for obj in after_objects:
+            obj.Label = f"{motif_id}_{obj.Label}"
+
+        Gui.activeDocument().activeView().viewTop()
+        Gui.activeDocument().activeView().fitAll()
+
+        _write_result(request_id, {
+            "status": "success",
+            "request_id": request_id,
+            "motif_id": motif_id,
+            "svg_path": str(svg_path),
+            "document_name": document.Name,
+            "imported_objects": [obj.Name for obj in after_objects],
+        })
+    except Exception as exc:
+        _write_result(request_id, {
+            "status": "error",
+            "request_id": request_id,
+            "motif_id": motif_id,
+            "svg_path": str(svg_path),
+            "error": str(exc),
+            "traceback": traceback.format_exc(),
+        })
+    finally:
+        destination = PROCESSED_DIR / request_file.name
+        if destination.exists():
+            destination.unlink()
+        request_file.replace(destination)
+
+
+def poll_requests():
+    for request_file in sorted(REQUEST_DIR.glob("*.json")):
+        _process_request(request_file)
+
+
+try:
+    FreeCADMcpBridgeTimer.stop()
+except Exception:
+    pass
+
+FreeCADMcpBridgeTimer = QtCore.QTimer()
+FreeCADMcpBridgeTimer.setInterval(500)
+FreeCADMcpBridgeTimer.timeout.connect(poll_requests)
+FreeCADMcpBridgeTimer.start()
+
+print("FreeCAD MCP SVG bridge is running.")
+print(f"Watching: {REQUEST_DIR}")

@@ -1,0 +1,460 @@
+WINDOWS SETUP AND RUN GUIDE
+OWL-MCP-GPT-FreeCAD Cultural-Motif Resource Assistant
+
+TESTED ENVIRONMENT
+------------------
+Operating system: Windows 11 x86_64
+External Python: Python 3.12
+FreeCAD: 1.1.1 (build 2026-04-14), with embedded Python 3.11
+MCP Python SDK: 1.30.0
+RDFLib: 7.1.4
+OpenAI Python package: 3.61.0
+Model used: gpt-5.6-sol
+Node.js: 26.14.0 (required only for optional MCP Inspector testing)
+
+IMPORTANT
+---------
+1. Run all PowerShell commands from the repository root, which contains:
+   - ainu_motifs_complete.owl
+   - motif_database
+   - mcp_owl_freecad
+   - freecad_bridge
+2. Never save an OpenAI API key in the repository, source code, screenshots, or a text file.
+3. Normal assistant operation does not require MCP Inspector or Node.js. Node.js is needed only for optional MCP Inspector testing.
+4. FreeCAD must remain open and the FreeCAD bridge macro must be running whenever an SVG is to be imported.
+5. The relative paths inside motif_database must remain unchanged because the OWL ontology stores and resolves those paths.
+
+======================================================================
+A. REQUIRED SOFTWARE
+======================================================================
+
+A1. Install Python 3.12 for Windows
+----------------------------------
+Install 64-bit Python 3.12 and enable "Add Python to PATH" during installation.
+
+Open PowerShell and verify the installed Python versions:
+
+py -0p
+
+The output must include a Python 3.12 installation. Also verify:
+
+py -3.12 --version
+
+Expected form:
+
+Python 3.12.x
+
+A2. Install FreeCAD
+-------------------
+The workflow was verified using FreeCAD 1.1.1. Later versions may also work but were not evaluated in this implementation.
+
+Verified configuration:
+
+FreeCAD 1.1.1
+Version: 1.1.1.20260414
+Architecture: x86_64
+Embedded Python: 3.11.15
+
+Open FreeCAD once and confirm that it starts normally.
+
+A3. Optional: install Node.js for MCP Inspector
+-----------------------------------------------
+Node.js is not required for normal assistant operation. Install Node.js only if MCP Inspector will be used to inspect and manually call the MCP tools.
+
+Verified version:
+
+Node.js 26.14.0
+
+Verify:
+
+node --version
+npx --version
+
+======================================================================
+B. OBTAIN AND CHECK THE REPOSITORY
+======================================================================
+
+Download or clone the repository. The repository root must include at least:
+
+repository-root\
+  ainu_motifs_complete.owl
+  motif_database\
+  mcp_owl_freecad\
+    FreeCAD_MCP_SVG_Bridge.FCMacro
+    freecad_bridge.py
+    guidance.txt
+    interactive_gpt_mcp_client.py
+    mcp_server.py
+    owl_asset_service.py
+    requirements.txt
+  freecad_bridge\
+    requests\
+    results\
+    processed\
+
+The resource paths inside motif_database must remain unchanged because the OWL ontology stores those relative paths.
+
+Open PowerShell and move to the repository root. Replace the example path with the actual local path:
+
+cd "D:\Cultural Motif to Digital Assets\...\Data\repository"
+
+Confirm the current folder:
+
+Get-Location
+
+======================================================================
+C. CREATE OR REUSE THE PYTHON VIRTUAL ENVIRONMENT
+======================================================================
+
+C1. If .venv_mcp does not exist, create it
+------------------------------------------
+Run from the repository root:
+
+py -3.12 -m venv .venv_mcp
+
+C2. If .venv_mcp already exists
+--------------------------------
+Do not recreate it. Continue to Section D.
+
+C3. Verify the environment interpreter
+--------------------------------------
+
+.\.venv_mcp\Scripts\python.exe --version
+
+Expected form:
+
+Python 3.12.x
+
+Activating the environment is optional. The commands in this guide call the environment's Python interpreter directly, which avoids PowerShell execution-policy problems.
+
+======================================================================
+D. INSTALL THE REQUIRED PYTHON PACKAGES
+======================================================================
+
+From the repository root, upgrade pip:
+
+.\.venv_mcp\Scripts\python.exe -m pip install --upgrade pip
+
+Install the pinned dependencies:
+
+.\.venv_mcp\Scripts\python.exe -m pip install -r .\mcp_owl_freecad\requirements.txt
+
+The requirements file should contain:
+
+rdflib==7.1.4
+mcp[cli]==1.30.0
+openai==3.61.0
+
+Verify the installation:
+
+.\.venv_mcp\Scripts\python.exe -c "import rdflib, openai, importlib.metadata; print('RDFLib', rdflib.__version__); print('MCP', importlib.metadata.version('mcp')); print('OpenAI', openai.__version__)"
+
+Expected versions:
+
+RDFLib 7.1.4
+MCP 1.30.0
+OpenAI 3.61.0
+
+======================================================================
+E. CREATE AND STORE THE OPENAI API KEY
+======================================================================
+
+Create a restricted OpenAI API key with these permissions:
+
+- List models: Read
+- Responses /v1/responses: Write
+- All other permissions: None
+
+Never paste the key into source code or a repository file.
+
+Save the key as a Windows user environment variable. Replace NEW_KEY_HERE locally with the actual key:
+
+[Environment]::SetEnvironmentVariable("OPENAI_API_KEY", "NEW_KEY_HERE", "User")
+
+Close PowerShell and open a new PowerShell window. Return to the repository root:
+
+cd "D:\Cultural Motif to Digital Assets\...\Data\repository"
+
+Verify the key without displaying it:
+
+if ($env:OPENAI_API_KEY) { "OPENAI_API_KEY is available" } else { "OPENAI_API_KEY is missing" }
+
+Expected output:
+
+OPENAI_API_KEY is available
+
+If the key is stored but unavailable in the current PowerShell session, load it without displaying it:
+
+$env:OPENAI_API_KEY = [Environment]::GetEnvironmentVariable("OPENAI_API_KEY", "User")
+
+Optional API connectivity test:
+
+.\.venv_mcp\Scripts\python.exe -c "from openai import OpenAI; c=OpenAI(); r=c.responses.create(model='gpt-5.6-sol', input='Reply with exactly: API connection successful'); print(r.output_text)"
+
+Expected output:
+
+API connection successful
+
+SECURITY NOTE:
+If a key is exposed, revoke it immediately and create a replacement key.
+
+======================================================================
+F. CONFIGURE AND START FREECAD
+======================================================================
+
+F1. Configure the repository path in the FreeCAD macro
+------------------------------------------------------
+Before running the macro for the first time, open the following file in a text editor:
+
+mcp_owl_freecad\FreeCAD_MCP_SVG_Bridge.FCMacro
+
+Find REPOSITORY_ROOT and replace its value with the local repository-root path. The path must identify the folder containing ainu_motifs_complete.owl, motif_database, mcp_owl_freecad, and freecad_bridge.
+
+Example:
+
+REPOSITORY_ROOT = pathlib.Path(
+    r"D:\Cultural Motif to Digital Assets\...\Data\repository"
+)
+
+Save the macro after updating the path.
+
+F2. Open FreeCAD
+----------------
+1. Start FreeCAD 1.1.1.
+2. Select File > New to create a blank document/workspace.
+3. Select View > Panels > Python console.
+4. Keep FreeCAD open for the entire assistant session.
+
+F3. Start the bridge macro
+--------------------------
+In the FreeCAD Python console, paste the following command as one line. Update the path if the repository is stored elsewhere:
+
+exec(open(r"D:\Cultural Motif to Digital Assets\...\Data\repository\mcp_owl_freecad\FreeCAD_MCP_SVG_Bridge.FCMacro", encoding="utf-8").read())
+
+Expected FreeCAD console output:
+
+FreeCAD MCP SVG bridge is running.
+Watching: D:\...\repository\freecad_bridge\requests
+
+The bridge watches the requests folder and imports SVG files selected through the OWL-MCP workflow.
+
+If the bridge was already started in the same FreeCAD session, the macro stops the prior timer and starts a new timer.
+
+======================================================================
+G. START THE INTERACTIVE ASSISTANT
+======================================================================
+
+Open PowerShell and move to the repository root:
+
+cd "D:\Cultural Motif to Digital Assets\...\Data\repository"
+
+Confirm that the API key is available:
+
+if ($env:OPENAI_API_KEY) { "OPENAI_API_KEY is available" } else { "OPENAI_API_KEY is missing" }
+
+Run the assistant:
+
+.\.venv_mcp\Scripts\python.exe .\mcp_owl_freecad\interactive_gpt_mcp_client.py
+
+Expected opening text:
+
+Ainu Motif Resource Assistant
+Search, compare, and import ontology-connected motif resources.
+Type 'exit' or 'quit' to close the session.
+
+Model: gpt-5.6-sol
+You:
+
+Type a request after You: and press Enter.
+
+Example multi-turn interaction:
+
+You: I need a flower motif for a vase.
+
+The assistant should search the OWL ontology, report Apapo-Piras(u)ke as the flower-related match, and explain that the vase is user-provided application context rather than an ontology-validated use. No import should occur unless import is requested.
+
+You: Import it.
+
+The assistant should resolve "it" from the earlier turn and import the linked SVG into FreeCAD.
+
+You: Find an author-composed symmetrical arrangement.
+
+The assistant should report the equally supported alternatives C1, C2, C5, and C6.
+
+You: C6
+
+The assistant should retain C6 as the selected motif without importing it automatically.
+
+You: Import this also.
+
+The assistant should import C6 into FreeCAD.
+
+End the session with:
+
+You: exit
+
+The complete session is saved automatically under:
+
+gpt_mcp_sessions\<timestamp>_interactive_session\
+
+Each conversational turn is saved separately under the session's turns folder, and session_log.json indexes the complete interaction.
+
+======================================================================
+H. OPTIONAL MCP INSPECTOR TEST
+======================================================================
+
+This section is optional and intended for debugging or verification of the MCP tools.
+
+Prerequisites:
+- Node.js and npx are installed.
+- The Python environment and requirements are installed.
+
+From the repository root, run:
+
+npx -y @modelcontextprotocol/inspector ".\.venv_mcp\Scripts\python.exe" ".\mcp_owl_freecad\mcp_server.py"
+
+Connect the server in the browser. The following tools should appear:
+
+- list_motifs
+- search_motifs
+- retrieve_svg
+- retrieve_and_import_svg
+
+Do not run MCP Inspector and the interactive assistant at the same time unless separate server processes are intentionally required.
+
+======================================================================
+I. OPTIONAL REGRESSION TESTS
+======================================================================
+
+If the test files are stored under mcp_owl_freecad\mcp_test_files, run them from the repository root. Because the files are in a subfolder, set PYTHONPATH to the operational code folder before running the tests.
+
+Set PYTHONPATH:
+
+$env:PYTHONPATH = ".\mcp_owl_freecad"
+
+Foundation test:
+
+.\.venv_mcp\Scripts\python.exe .\mcp_owl_freecad\mcp_test_files\test_foundation.py
+
+MCP function test:
+
+.\.venv_mcp\Scripts\python.exe .\mcp_owl_freecad\mcp_test_files\test_mcp_tools.py
+
+Search-quality test:
+
+.\.venv_mcp\Scripts\python.exe .\mcp_owl_freecad\mcp_test_files\test_search_quality.py
+
+Classification-aware search test:
+
+.\.venv_mcp\Scripts\python.exe .\mcp_owl_freecad\mcp_test_files\test_search_classifications.py
+
+Expected ontology-aware examples include:
+
+- "flower motif in bloom" -> Apapo-Piras(u)ke
+- "protective thorn motif" -> Ayus
+- "author-composed symmetrical arrangement" -> C1, C2, C5, and C6 as fully supported matches
+
+======================================================================
+J. STOPPING AND RESTARTING
+======================================================================
+
+To stop the assistant cleanly, type:
+
+exit
+
+or:
+
+quit
+
+To stop the FreeCAD bridge without closing FreeCAD, enter this in the FreeCAD Python console:
+
+FreeCADMcpBridgeTimer.stop()
+
+To restart later:
+
+1. Open FreeCAD and create a blank document.
+2. Open the FreeCAD Python console.
+3. Run the bridge macro command in Section F3.
+4. Open PowerShell at the repository root.
+5. Confirm that OPENAI_API_KEY is available.
+6. Run interactive_gpt_mcp_client.py as shown in Section G.
+
+======================================================================
+K. GENERATED RUNTIME FOLDERS
+======================================================================
+
+The system creates or uses these folders:
+
+mcp_runs\
+  Timestamped extraction folders and selected SVG files.
+
+gpt_mcp_sessions\
+  Conversational session logs and per-turn records.
+
+freecad_bridge\requests\
+  Pending import requests.
+
+freecad_bridge\results\
+  FreeCAD import results.
+
+freecad_bridge\processed\
+  Processed bridge requests.
+
+These are runtime outputs. Clear their contents before a formal evaluation if a clean evidence set is required. Do not delete the three freecad_bridge subfolders themselves.
+
+======================================================================
+L. COMMON PROBLEMS
+======================================================================
+
+Problem: OPENAI_API_KEY is missing
+----------------------------------
+Run:
+
+$env:OPENAI_API_KEY = [Environment]::GetEnvironmentVariable("OPENAI_API_KEY", "User")
+
+Then verify the key without displaying it.
+
+Problem: ModuleNotFoundError for rdflib, mcp, or openai
+------------------------------------------------------
+Run:
+
+.\.venv_mcp\Scripts\python.exe -m pip install -r .\mcp_owl_freecad\requirements.txt
+
+Problem: FastMCP import error referring to MCP 2.x
+--------------------------------------------------
+The verified code uses MCP 1.30.0. Reinstall the pinned requirements:
+
+.\.venv_mcp\Scripts\python.exe -m pip install --upgrade --force-reinstall -r .\mcp_owl_freecad\requirements.txt
+
+Problem: FreeCAD import times out
+---------------------------------
+Check all of the following:
+
+1. FreeCAD is open.
+2. A document exists.
+3. The bridge macro printed "FreeCAD MCP SVG bridge is running."
+4. The requests, results, and processed folders exist.
+5. REPOSITORY_ROOT inside FreeCAD_MCP_SVG_Bridge.FCMacro matches the actual local repository path.
+6. The macro command in Section F3 points to the correct macro file.
+
+Problem: The motif is found but not imported
+--------------------------------------------
+The conversational policy imports only after an explicit import request. Follow up with:
+
+Import it.
+
+or identify a specific candidate:
+
+Import C2.
+
+Problem: Several motifs are returned
+------------------------------------
+This is expected when several OWL individuals satisfy the same hard constraints. Select one by identifier and then request import.
+
+Problem: The system does not treat an application noun as an ontology match
+---------------------------------------------------------------------------
+Product contexts such as "vase" are treated as user-provided application context. The ontology grounds motif meaning, provenance, category, geometry, and linked resources. The assistant must not claim that the ontology validated product suitability unless such evidence exists.
+
+======================================================================
+END OF GUIDE
+======================================================================
