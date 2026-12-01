@@ -1,8 +1,7 @@
 # Semantically Connected CAD Assets from Cultural Motifs
-**A study by the [Advanced Manufacturing Engineering Laboratory, Kitami Institute of Technology, Japan](https://kit-amel.jp)**
 
 ## Overview
-This repository hosts a public dataset, semantic ontology, and CAD assets generated from the digitization of traditional cultural motifs, with Ainu motifs as the primary case. The objective is to provide open access to the digital-asset pipeline, support methodological reproducibility, and facilitate the reuse of heritage designs in contemporary design and manufacturing workflows.
+This repository hosts a dataset, semantic ontology, and CAD assets generated through the digitization of cultural motifs, with Ainu motifs used as the primary case. The repository is intended to foster research and education in cultural-motif digitization, semantic knowledge representation, and digital design-resource development. The shared resources support methodological reproducibility and further noncommercial academic investigation in this field.
 
 ## Digital Asset Portal
 An interactive dashboard for exploring, filtering, and directly retrieving these CAD assets is actively deployed and accessible at:
