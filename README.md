@@ -25,50 +25,50 @@ The repository is organized to separate the web deployment logic, the ontologica
 
 ```text
 .
-├── ainu_motifs_complete.owl          # Populated OWL ontology and semantic source
-├── motifs_data.json                  # Serialized ontology data for the web portal
-├── index.html                        # Web portal entry point
-├── app.js                            # Client-side filtering and rendering logic
-├── style.css                         # Web portal stylesheet
-├── LICENSE.md                        # Repository licence and permitted-use terms
-├── README.md                         # Repository overview and documentation
+├── ainu_motifs_complete.owl                   # Populated OWL ontology and semantic source
+├── motifs_data.json                           # Serialized ontology data for the web portal
+├── index.html                                 # Web portal entry point
+├── app.js                                     # Client-side filtering and rendering logic
+├── style.css                                  # Web portal stylesheet
+├── LICENSE.md                                 # Repository licence and permitted-use terms
+├── README.md                                  # Repository overview and documentation
 │
-├── motif_database/                   # Motif resources linked through the ontology
-│   ├── ryukyu/                       # Placeholder for future Ryukyu resources
-│   └── ainu/                         # Ainu motif collection
+├── motif_database/                            # Motif resources linked through the ontology
+│   ├── ryukyu/                                # Placeholder for future Ryukyu resources
+│   └── ainu/                                  # Ainu motif collection
 │       ├── Apapo-Piras(u)ke/
-│       │   ├── code/                 # OpenSCAD rendering code
-│       │   ├── digital_abstraction/  # SVG, DXF, STL, OBJ, and 3MF assets
-│       │   ├── point/                # Ordered point-coordinate files
-│       │   ├── preview/              # Resource previews
-│       │   └── preview_assets/       # Preview components
+│       │   ├── code/                          # OpenSCAD rendering code
+│       │   ├── digital_abstraction/           # SVG, DXF, STL, OBJ, and 3MF assets
+│       │   ├── point/                         # Ordered point-coordinate files
+│       │   ├── preview/                       # Resource previews
+│       │   └── preview_assets/                # Preview components
 │       ├── Ayus/
 │       ├── C1/ ... C6/
 │       ├── Heart-Shape/
 │       ├── Morew/
 │       ├── Sik/
 │       ├── Sik-Uren-Morew/
-│       └── Uren-Morew/
+        ├── Uren-Morew/
+│       └── Coordinate and Unit Convention.md  # Shared coordinate-frame, origin, axis, and unit convention
 │
-├── mcp_owl_freecad/                  # MCP-based AI-assisted resource access
-│   ├── guidance.txt                  # Required Windows setup and operating guide
-│   ├── interactive_gpt_mcp_client.py # Multi-turn GPT–MCP conversational client
-│   ├── mcp_server.py                 # Local MCP server and exposed tools
-│   ├── owl_asset_service.py          # Direct OWL search and resource resolution
-│   ├── freecad_bridge.py             # MCP-side FreeCAD bridge interface
-│   ├── FreeCAD_MCP_SVG_Bridge.FCMacro
-│   │                                 # FreeCAD-side SVG import bridge
-│   ├── requirements.txt              # Pinned Python dependencies
-│   └── mcp_test_files/               # Foundation and regression tests
+├── mcp_owl_freecad/                           # MCP-based AI-assisted resource access
+│   ├── guidance.txt                           # Required Windows setup and operating guide
+│   ├── interactive_gpt_mcp_client.py          # Multi-turn GPT–MCP conversational client
+│   ├── mcp_server.py                          # Local MCP server and exposed tools
+│   ├── owl_asset_service.py                   # Direct OWL search and resource resolution
+│   ├── freecad_bridge.py                      # MCP-side FreeCAD bridge interface
+│   ├── FreeCAD_MCP_SVG_Bridge.FCMacro         # FreeCAD-side SVG import bridge                                    
+│   ├── requirements.txt                       # Pinned Python dependencies
+│   └── mcp_test_files/                        # Foundation and regression tests
 │       ├── test_foundation.py
 │       ├── test_mcp_tools.py
 │       ├── test_search_classifications.py
 │       └── test_search_quality.py
 │
-└── freecad_bridge/                   # Runtime exchange directories
-    ├── requests/                     # Pending FreeCAD import requests
-    ├── results/                      # FreeCAD import results
-    └── processed/                    # Completed bridge requests
+└── freecad_bridge/                            # Runtime exchange directories
+    ├── requests/                              # Pending FreeCAD import requests
+    ├── results/                               # FreeCAD import results
+    └── processed/                             # Completed bridge requests
 ```
 
 ## MCP-Based AI-Assisted Resource Access
