@@ -11,7 +11,7 @@ from typing import Iterable
 
 from rdflib import Graph, Namespace, RDF, URIRef
 
-NS = Namespace("http://example.org/ainu_motifs.owl#")
+NS = Namespace("https://commons-repo.github.io/004-motif-assets/ainu_motifs_complete.owl#")
 
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
