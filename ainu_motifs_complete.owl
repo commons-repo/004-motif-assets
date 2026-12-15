@@ -3,10 +3,10 @@
          xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
          xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
          xmlns:owl="http://www.w3.org/2002/07/owl#"
-         xml:base="http://example.org/ainu_motifs.owl"
-         xmlns="http://example.org/ainu_motifs.owl#">
+         xml:base="https://commons-repo.github.io/004-motif-assets/ainu_motifs_complete.owl"
+         xmlns="https://commons-repo.github.io/004-motif-assets/ainu_motifs_complete.owl#">
 
-<owl:Ontology rdf:about="http://example.org/ainu_motifs.owl"/>
+<owl:Ontology rdf:about="https://commons-repo.github.io/004-motif-assets/ainu_motifs_complete.owl"/>
 
 <owl:ObjectProperty rdf:about="#characterizedBy">
   <rdfs:domain rdf:resource="#CulturalMotif"/>
